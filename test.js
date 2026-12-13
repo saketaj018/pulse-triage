@@ -1,0 +1,6 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const {simulate,inspect}=require('./core')
+test('database leads cascade',()=>assert.deepEqual(simulate(0,4).map(x=>x.first),[74,79,84]))
+test('spikes filtered',()=>assert.ok(simulate(2,4).every(x=>x.first===-1)))
+test('constant baseline',()=>assert.equal(inspect([...Array(60).fill(5),12,12,12]).first,60))

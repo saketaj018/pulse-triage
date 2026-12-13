@@ -1,0 +1,12 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pulse Triage · Saket Kumar</title>
+<style>
+*{box-sizing:border-box}body{background:#091321;color:#eff6ff;font:16px/1.55 system-ui;margin:0;--a:#55e4c1}main{max-width:1040px;margin:auto;padding:4vw}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header,small{font: bold 13px monospace;letter-spacing:1px;color:var(--a)}h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.06em;line-height:1;margin:54px 0 10px}p,label,footer{color:#adc0d6}a{color:var(--a)}article,select,button{background:#111f33;border:1px solid #2c4058;border-radius:14px;padding:20px;color:white}select,button{font:inherit;padding:10px;cursor:pointer}button{color:var(--a)}nav,article{margin:24px 0}input{accent-color:var(--a);vertical-align:middle;max-width:40vw}strong{display:block;font-size:24px}svg{width:100%;display:block;margin:16px 0}summary{cursor:pointer}footer{margin-top:38px}
+</style><main><header><span>◈ &nbsp; AIOPS / 01</span><a href="https://github.com/saketaj018/pulse-triage">View source ↗</a></header>
+<h1>Pulse Triage</h1><p>Find the first sustained latency spike across three connected services.</p>
+<nav><select id=mode aria-label=Scenario><option>Database slowdown</option><option>Checkout regression</option><option>Isolated spikes</option></select>
+<label>Threshold <input id=limit type=range min=1 max=12 value=4> <output id=num></output></label><button id=save>Export JSON ↓</button></nav>
+<article><small id=status></small><strong id=result aria-live=polite></strong><p id=hint></p>
+<div id=chart></div><div class=row id=stats></div></article>
+<details><summary>How the decision works</summary><p>Fit a robust baseline to the first 60 minutes of each service’s p95 latency. The upper limit is the median plus the sensitivity multiplier times the scaled median absolute deviation (1.4826 × MAD, with a 1 ms floor). Require three consecutive breaches to filter isolated spikes. The first affected service is a lead for investigation. Confirm causality with traces and deployment logs.</p></details>
+<footer>Synthetic data · Runs locally in your browser · <a href=https://github.com/saketaj018>Saket Kumar</a></footer></main>
+<script src=core.js></script><script src=app.js></script></html>
